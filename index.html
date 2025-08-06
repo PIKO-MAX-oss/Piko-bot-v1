@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIKO.BOT</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>مرحبًا بك في PIKO.BOT</h1>
+        <form id="login-form">
+            <input type="password" id="code-input" placeholder="أدخل الكود">
+            <button type="submit">دخول</button>
+        </form>
+        <div id="features" style="display: none;">
+            <div class="feature-block">
+                <label>LIKE</label>
+                <input type="text" id="like-id" placeholder="أدخل ID">
+                <button onclick="sendCommand('like')">تشغيل</button>
+            </div>
+            <div class="feature-block">
+                <label>VISIT</label>
+                <input type="text" id="visit-id" placeholder="أدخل ID">
+                <button onclick="sendCommand('visit')">تشغيل</button>
+            </div>
+            <div class="feature-block">
+                <label>SPAM</label>
+                <input type="text" id="spam-id" placeholder="أدخل ID">
+                <button onclick="sendCommand('spam')">تشغيل</button>
+            </div>
+            <div class="feature-block">
+                <label>Team (3, 5, 6)</label>
+                <input type="text" id="team-id" placeholder="أدخل ID">
+                <select id="team-size">
+                    <option value="3">3</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                </select>
+                <button onclick="sendCommand('team')">تشغيل</button>
+            </div>
+            <p id="countdown"></p>
+        </div>
+    </div>
+    <script>
+        const validCode = "123456"; // للاختبار فقط
+        let countdownInterval;
+
+        document.getElementById("login-form").onsubmit = function(e) {
+            e.preventDefault();
+            const input = document.getElementById("code-input").value;
+            if (input === validCode) {
+                document.getElementById("login-form").style.display = "none";
+                document.getElementById("features").style.display = "block";
+                startCountdown(600); // 10 دقائق
+            } else {
+                alert("كود غير صالح");
+            }
+        }
+
+        function sendCommand(type) {
+            let id;
+            if (type === "like") id = document.getElementById("like-id").value;
+            if (type === "visit") id = document.getElementById("visit-id").value;
+            if (type === "spam") id = document.getElementById("spam-id").value;
+            if (type === "team") {
+                id = document.getElementById("team-id").value;
+                const size = document.getElementById("team-size").value;
+                alert("Team " + size + " لـ ID: " + id);
+                return;
+            }
+            alert(type.toUpperCase() + " تم إرساله لـ ID: " + id);
+        }
+
+        function startCountdown(duration) {
+            let timeLeft = duration;
+            countdownInterval = setInterval(() => {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                document.getElementById("countdown").innerText =
+                    "الوقت المتبقي: " + minutes + " دقيقة و" + seconds + " ثانية";
+                timeLeft--;
+                if (timeLeft < 0) {
+                    clearInterval(countdownInterval);
+                    alert("انتهت صلاحية الكود!");
+                    location.reload();
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
